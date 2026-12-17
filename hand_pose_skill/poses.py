@@ -72,6 +72,38 @@ POSES: dict[str, dict[str, float]] = {
         "ring": 0.0,
         "pinky": 0.8,
     },
+    "thumbs_up": {
+        "thumb_bend": 0.0,
+        "thumb_rotate": 0.0,
+        "index": 0.8,
+        "middle": 0.8,
+        "ring": 0.8,
+        "pinky": 0.8,
+    },
+    "six": {
+        "thumb_bend": 0.0,
+        "thumb_rotate": 0.0,
+        "index": 0.8,
+        "middle": 0.8,
+        "ring": 0.8,
+        "pinky": 0.0,
+    },
+    "claw": {
+        "thumb_bend": 0.2,
+        "thumb_rotate": 0.0,
+        "index": 0.4,
+        "middle": 0.4,
+        "ring": 0.4,
+        "pinky": 0.4,
+    },
+    "relaxed": {
+        "thumb_bend": 0.1,
+        "thumb_rotate": 0.0,
+        "index": 0.3,
+        "middle": 0.3,
+        "ring": 0.3,
+        "pinky": 0.3,
+    },
 }
 
 ALIASES: dict[str, str] = {
@@ -81,6 +113,13 @@ ALIASES: dict[str, str] = {
     "victory": "peace",
     "two": "peace",
     "one": "point",
+    "thumb_up": "thumbs_up",
+    "like": "thumbs_up",
+    "shaka": "six",
+    "phone": "six",
+    "call_me": "six",
+    "half_grip": "claw",
+    "rest": "relaxed",
 }
 
 GESTURE_NAMES = tuple(POSES)

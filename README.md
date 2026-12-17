@@ -3,8 +3,9 @@
 *[中文版](./README_CN.md)*
 
 `robonix.skill.hand_pose` — makes a six-axis dexterous hand show safe static
-gestures (`open`, `fist`, `point`, `peace`, `three`), hold the pose briefly,
-then return to open. One MCP tool, hand only.
+gestures (`open`, `fist`, `point`, `peace`, `three`, `thumbs_up`, `six`,
+`claw`, `relaxed`), hold the pose briefly, then return to open. One MCP tool,
+hand only.
 
 Follows the current Robonix skill package conventions:
 
@@ -36,6 +37,10 @@ See [`CAPABILITY.md`](./CAPABILITY.md) for call semantics and the full pose tabl
 | `point` | `one` | index extended, middle/ring/pinky closed |
 | `peace` | `scissors`, `victory`, `two` | index + middle extended, ring/pinky closed |
 | `three` | — | index + middle + ring extended, pinky closed |
+| `thumbs_up` | `thumb_up`, `like` | thumb extended, all four fingers loosely closed |
+| `six` | `shaka`, `phone`, `call_me` | thumb + pinky extended, index/middle/ring closed |
+| `claw` | `half_grip` | all fingers half curved 0.4, thumb slightly bent |
+| `relaxed` | `rest` | all fingers gently curved 0.3 |
 
 All poses are **conservative**: `thumb_rotate` stays `0` (thumb never sweeps
 across the palm), `thumb_bend <= 0.2`, finger bends `<= 0.8` (no hard-stop

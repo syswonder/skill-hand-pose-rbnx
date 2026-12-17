@@ -1,5 +1,5 @@
 ---
-description: Show safe static gestures (open, fist, point, peace, three) on a six-axis dexterous hand, hold briefly, then return to open. One MCP tool; hand-only, no arm/camera. User-invocable via the LLM/pilot.
+description: Show safe static gestures (open, fist, point, peace, three, thumbs_up, six, claw, relaxed) on a six-axis dexterous hand, hold briefly, then return to open. One MCP tool; hand-only, no arm/camera. User-invocable via the LLM/pilot.
 ---
 
 # hand_pose — safe static hand gestures
@@ -37,6 +37,10 @@ again. `ok=true` if the pose was held and the hand reopened.
 | `point`  | `one`   | thumb_bend 0.15, thumb_rotate 0.0, index 0.0, middle/ring/pinky 0.8 |
 | `peace`  | `scissors`, `victory`, `two` | thumb_bend 0.15, thumb_rotate 0.0, index/middle 0.0, ring/pinky 0.8 |
 | `three`  | —       | thumb_bend 0.15, thumb_rotate 0.0, index/middle/ring 0.0, pinky 0.8 |
+| `thumbs_up` | `thumb_up`, `like` | thumb_bend 0.0, thumb_rotate 0.0, all four fingers 0.8 |
+| `six`    | `shaka`, `phone`, `call_me` | thumb_bend 0.0, thumb_rotate 0.0, index/middle/ring 0.8, pinky 0.0 |
+| `claw`   | `half_grip` | thumb_bend 0.2, thumb_rotate 0.0, all four fingers 0.4 |
+| `relaxed` | `rest`  | thumb_bend 0.1, thumb_rotate 0.0, all four fingers 0.3 |
 
 Axis convention: `0` = extended/open, `1` = flexed/closed (`thumb_rotate`:
 `0` = neutral, `1` = full opposition across the palm).

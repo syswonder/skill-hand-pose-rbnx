@@ -80,9 +80,23 @@ class PoseDefinitionTests(unittest.TestCase):
             self.assertEqual(pose_vector(alias), POSES[target])
 
     def test_unknown_gesture_rejected(self):
-        for bad in ("", "  ", "wave", "thumbs_up"):
+        for bad in ("", "  ", "wave", "pinch"):
             with self.assertRaises(ValueError):
                 resolve_gesture(bad)
+
+    def test_extended_safe_poses(self):
+        self.assertEqual(pose_vector("thumbs_up")["index"], 0.8)
+        self.assertEqual(pose_vector("thumbs_up")["thumb_bend"], 0.0)
+        self.assertEqual(pose_vector("six")["pinky"], 0.0)
+        self.assertEqual(pose_vector("six")["ring"], 0.8)
+        self.assertEqual(pose_vector("claw")["index"], 0.4)
+        self.assertEqual(pose_vector("relaxed")["index"], 0.3)
+        for alias in ("thumb_up", "like"):
+            self.assertEqual(resolve_gesture(alias), "thumbs_up")
+        for alias in ("shaka", "phone", "call_me"):
+            self.assertEqual(resolve_gesture(alias), "six")
+        self.assertEqual(resolve_gesture("half_grip"), "claw")
+        self.assertEqual(resolve_gesture("rest"), "relaxed")
 
     def test_pose_vector_returns_copy(self):
         v = pose_vector("fist")

@@ -3,8 +3,9 @@
 *[English](./README.md)*
 
 `robonix.skill.hand_pose` —— 让六轴灵巧手展示安全的静态手势（`open` 张开、
-`fist` 握拳、`point` 指向、`peace` 比耶、`three` 三指），保持指定时间后回到
-张开。仅一个 MCP 工具，只动手。
+`fist` 握拳、`point` 指向、`peace` 比耶、`three` 三指、`thumbs_up` 点赞、
+`six` 六/打电话、`claw` 半抓、`relaxed` 放松），保持指定时间后回到张开。
+仅一个 MCP 工具，只动手。
 
 按当前 Robonix 技能包规范开发：
 
@@ -32,6 +33,10 @@
 | `point` | `one` | 食指伸直，中/无名/小指弯曲 |
 | `peace` | `scissors`、`victory`、`two` | 食指+中指伸直，无名/小指弯曲 |
 | `three` | — | 食指+中指+无名指伸直，小指弯曲 |
+| `thumbs_up` | `thumb_up`、`like` | 拇指伸直，四指轻握 |
+| `six` | `shaka`、`phone`、`call_me` | 拇指+小指伸直，食指/中指/无名指弯曲 |
+| `claw` | `half_grip` | 四指半弯 0.4，拇指微收 |
+| `relaxed` | `rest` | 四指轻弯 0.3 放松态 |
 
 所有姿势均为**保守姿势**：`thumb_rotate` 恒为 `0`（拇指不横扫掌心），
 `thumb_bend ≤ 0.2`，四指弯曲不超过 `0.8`（不硬顶机械限位，无捏合/自接触姿势）。

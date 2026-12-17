@@ -66,7 +66,9 @@ def show_gesture(req: ShowGesture_Request) -> ShowGesture_Response:
     "比个耶" (peace), "指一下" (point), "握拳" (fist), "张开手" (open),
     "出石头/剪刀/布" (rock/scissors/paper), or "伸三根手指" (three).
     Supported `gesture` values: open (also paper), fist (also rock),
-    point (also one), peace (also scissors/victory/two), three.
+    point (also one), peace (also scissors/victory/two), three,
+    thumbs_up (also thumb_up/like), six (also shaka/phone/call_me),
+    claw (also half_grip), relaxed (also rest).
     Optional `hold_s` is how long to hold the pose in seconds (empty = 2 s;
     capped at 10 s). Blocks until the gesture finishes and the hand is open
     again. Returns ok=true if the pose was held and the hand reopened."""
