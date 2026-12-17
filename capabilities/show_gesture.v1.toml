@@ -1,0 +1,12 @@
+# MCP-callable "show a safe static gesture" tool. The LLM picks this up via
+# pilot when the user says something like "比个耶" / "握拳" / "指一下" / "张开手"
+# / "出剪刀" — the handler docstring in main.py is what the LLM reads.
+# Generic six-axis dexterous-hand skill (any standard hand primitive).
+[contract]
+id      = "robonix/skill/hand_pose/show_gesture"
+version = "1"
+kind    = "skill"
+idl     = "hand_pose/srv/ShowGesture.srv"
+
+[mode]
+type = "rpc"

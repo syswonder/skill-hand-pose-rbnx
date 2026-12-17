@@ -1,0 +1,42 @@
+# Generic six-axis dexterous-hand safe static-gesture skill.
+#
+# Follows the current Robonix skill package conventions:
+#   - the skill capability declares `transport: mcp`,
+#   - the shared lifecycle Driver (robonix/lifecycle/driver) is auto-provided
+#     by the framework and omitted here,
+#   - the package is self-contained: scripts/build.sh creates its own uv venv
+#     and runs `rbnx codegen --mcp`.
+#
+# The skill is a pure consumer: it discovers the hand primitive through atlas
+# and drives it over gRPC (hand/info + hand/move_joint). Poses are expressed in
+# canonical axis roles and mapped by the primitive's reported axis names, so
+# the same gestures work on any six-axis hand primitive.
+manifestVersion: 1
+
+package:
+  name: robonix.skill.hand_pose
+  version: 0.1.0
+  description: Show safe static gestures (open, fist, point, peace, three) on a six-axis dexterous hand, hold briefly, then return to open. One MCP tool; consumes any six-axis hand primitive over gRPC.
+  tags: [skill, gesture, pose, hand, six-axis, dexterous-hand]
+  maintainers:
+    - zzb <1184827350@qq.com>
+  license: MulanPSL-2.0
+
+build: bash scripts/build.sh
+start: bash scripts/start.sh
+
+# Package-local contract: this skill owns its interface. Codegen (--mcp) emits
+# typed Request/Response classes from
+# ./capabilities/lib/hand_pose/srv/ShowGesture.srv into
+# rbnx-build/codegen/robonix_mcp_types/hand_pose_mcp.
+#
+# The shared lifecycle Driver is auto-provided by the framework (omitted here).
+capabilities:
+  - name: robonix/skill/hand_pose/show_gesture
+    transport: mcp
+
+# Upstream hardware capabilities the skill consumes at runtime (discovered via
+# atlas). The hand primitive owns the hardware; the skill only drives it.
+depends:
+  - name: robonix/primitive/hand/move_joint
+  - name: robonix/primitive/hand/info
